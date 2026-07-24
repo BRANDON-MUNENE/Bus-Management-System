@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reports | Bus Management System</title>
+
+    <link rel="stylesheet" href="../css/theme.css">
+
+    <style>
+        .filter-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            align-items: end;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .report-section {
+            margin-bottom: 25px;
+        }
+
+        .report-table {
+            overflow-x: auto;
+        }
+
+        @media print {
+            .sidebar,
+            .page-header p,
+            .filter-card,
+            #logout {
+                display: none !important;
+            }
+
+            .main {
+                width: 100%;
+                margin-left: 0;
+                padding: 0;
+            }
+
+            body {
+                background: #ffffff;
+            }
+
+            .card,
+            .stat-card,
+            table {
+                box-shadow: none;
+            }
+
+            .card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <h2>🚌 BMS Admin</h2>
+
+        <ul>
+            <li onclick="window.location.href='dashboard.html'">
+                Dashboard
+            </li>
+
+            <li onclick="window.location.href='buses.html'">
+                Buses
+            </li>
+
+            <li onclick="window.location.href='drivers.html'">
+                Drivers
+            </li>
+
+            <li onclick="window.location.href='routes.html'">
+                Routes
+            </li>
+
+            <li onclick="window.location.href='schedules.html'">
+                Schedules
+            </li>
+
+            <li onclick="window.location.href='passengers.html'">
+                Passengers
+            </li>
+
+            <li onclick="window.location.href='bookings.html'">
+                Bookings
+            </li>
+
+            <li class="active">
+                Reports
+            </li>
+
+            <li id="logout">
+                Logout
+            </li>
+        </ul>
+
+    </div>
+
+    <div class="main">
+
+        <div class="page-header">
+
+            <div>
+                <h1>System Reports</h1>
+
+                <p>
+                    View operational statistics, revenue and booking performance.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Buses</h3>
+                <p id="totalBuses">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Drivers</h3>
+                <p id="totalDrivers">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Routes</h3>
+                <p id="totalRoutes">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Schedules</h3>
+                <p id="totalSchedules">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Passengers</h3>
+                <p id="totalPassengers">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Bookings</h3>
+                <p id="totalBookings">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Confirmed Bookings</h3>
+                <p id="confirmedBookings">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Paid Bookings</h3>
+                <p id="paidBookings">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Revenue</h3>
+                <p id="totalRevenue">KES 0</p>
+            </div>
+
+        </div>
+
+        <div class="card filter-card">
+
+            <h2 class="card-title">
+                Filter Reports
+            </h2>
+
+            <div class="filter-bar">
+
+                <div class="form-group">
+                    <label for="startDate">
+                        Start Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="startDate"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="endDate">
+                        End Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="endDate"
+                    >
+                </div>
+
+                <div class="filter-actions">
+
+                    <button
+                        type="button"
+                        id="filterButton"
+                        class="btn-primary"
+                    >
+                        Filter Report
+                    </button>
+
+                    <button
+                        type="button"
+                        id="printButton"
+                        class="btn-success"
+                    >
+                        Print Report
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card report-section">
+
+            <h2 class="card-title">
+                Booking Status Summary
+            </h2>
+
+            <div class="report-table">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookingStatusTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="card report-section">
+
+            <h2 class="card-title">
+                Payment Status Summary
+            </h2>
+
+            <div class="report-table">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Total Bookings</th>
+                            <th>Total Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="paymentStatusTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="card report-section">
+
+            <h2 class="card-title">
+                Route Performance
+            </h2>
+
+            <div class="report-table">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Route</th>
+                            <th>Bookings</th>
+                            <th>Confirmed</th>
+                            <th>Revenue</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="routeTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="card report-section">
+
+            <h2 class="card-title">
+                Recent Bookings
+            </h2>
+
+            <div class="report-table">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Passenger</th>
+                            <th>Route</th>
+                            <th>Seat</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Payment</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentBookings"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/reports.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Passenger Management | Bus Management System</title>
+
+    <link rel="stylesheet" href="../css/theme.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>🚌 BMS Admin</h2>
+
+        <ul>
+
+            <li onclick="window.location.href='dashboard.html'">
+                Dashboard
+            </li>
+
+            <li onclick="window.location.href='buses.html'">
+                Buses
+            </li>
+
+            <li onclick="window.location.href='drivers.html'">
+                Drivers
+            </li>
+
+            <li onclick="window.location.href='routes.html'">
+                Routes
+            </li>
+
+            <li onclick="window.location.href='schedules.html'">
+                Schedules
+            </li>
+
+            <li class="active">
+                Passengers
+            </li>
+
+            <li onclick="window.location.href='bookings.html'">
+                Bookings
+            </li>
+
+            <li onclick="window.location.href='reports.html'">
+                Reports
+            </li>
+
+            <li id="logout">
+                Logout
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main">
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>Passenger Management</h1>
+
+                <p>Register and manage passenger information.</p>
+
+            </div>
+
+        </div>
+
+        <!-- Passenger Form -->
+
+        <div class="card">
+
+            <h2 class="card-title">
+
+                Passenger Information
+
+            </h2>
+
+            <form id="passengerForm">
+
+                <input type="hidden" id="passenger_id">
+
+                <div class="form-group">
+
+                    <label for="full_name">
+
+                        Full Name
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        placeholder="Enter passenger's full name"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="phone_number">
+
+                        Phone Number
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="phone_number"
+                        placeholder="07XXXXXXXX"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">
+
+                        Email Address
+
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="example@email.com">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="id_number">
+
+                        National ID Number
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="id_number"
+                        placeholder="National ID"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="gender">
+
+                        Gender
+
+                    </label>
+
+                    <select id="gender" required>
+
+                        <option value="">
+                            Select Gender
+                        </option>
+
+                        <option value="Male">
+                            Male
+                        </option>
+
+                        <option value="Female">
+                            Female
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button
+                    type="submit"
+                    id="submitButton"
+                    class="btn-primary">
+
+                    Add Passenger
+
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelButton"
+                    class="btn-warning"
+                    style="display:none;">
+
+                    Cancel Edit
+
+                </button>
+
+            </form>
+
+            <br>
+
+            <p id="message"></p>
+
+        </div>
+
+        <!-- Passenger Table -->
+
+        <div class="card">
+
+            <h2 class="card-title">
+
+                Registered Passengers
+
+            </h2>
+
+            <div style="overflow-x:auto;">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Full Name</th>
+
+                            <th>Phone</th>
+
+                            <th>Email</th>
+
+                            <th>National ID</th>
+
+                            <th>Gender</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="passengerTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/passengers.js"></script>
+
+</body>
+
+</html>

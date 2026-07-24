@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Booking Management | Bus Management System</title>
+
+    <link rel="stylesheet" href="../css/theme.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <h2>🚌 BMS Admin</h2>
+
+        <ul>
+            <li onclick="window.location.href='dashboard.html'">
+                Dashboard
+            </li>
+
+            <li onclick="window.location.href='buses.html'">
+                Buses
+            </li>
+
+            <li onclick="window.location.href='drivers.html'">
+                Drivers
+            </li>
+
+            <li onclick="window.location.href='routes.html'">
+                Routes
+            </li>
+
+            <li onclick="window.location.href='schedules.html'">
+                Schedules
+            </li>
+
+            <li onclick="window.location.href='passengers.html'">
+                Passengers
+            </li>
+
+            <li class="active">
+                Bookings
+            </li>
+
+            <li onclick="window.location.href='reports.html'">
+                Reports
+            </li>
+
+            <li id="logout">
+                Logout
+            </li>
+        </ul>
+
+    </div>
+
+    <div class="main">
+
+        <div class="page-header">
+
+            <div>
+                <h1>Booking Management</h1>
+
+                <p>Create, update and manage passenger bookings.</p>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2 class="card-title">
+                Booking Information
+            </h2>
+
+            <form id="bookingForm">
+
+                <input
+                    type="hidden"
+                    id="booking_id"
+                >
+
+                <div class="form-group">
+                    <label for="passenger_id">
+                        Passenger
+                    </label>
+
+                    <select
+                        id="passenger_id"
+                        required
+                    >
+                        <option value="">
+                            Select Passenger
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="schedule_id">
+                        Schedule
+                    </label>
+
+                    <select
+                        id="schedule_id"
+                        required
+                    >
+                        <option value="">
+                            Select Schedule
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="seat_number">
+                        Seat Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="seat_number"
+                        placeholder="Example: A1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="booking_status">
+                        Booking Status
+                    </label>
+
+                    <select
+                        id="booking_status"
+                        required
+                    >
+                        <option value="Confirmed">
+                            Confirmed
+                        </option>
+
+                        <option value="Cancelled">
+                            Cancelled
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="payment_status">
+                        Payment Status
+                    </label>
+
+                    <select
+                        id="payment_status"
+                        required
+                    >
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Paid">
+                            Paid
+                        </option>
+
+                        <option value="Refunded">
+                            Refunded
+                        </option>
+                    </select>
+                </div>
+
+                <button
+                    type="submit"
+                    id="submitButton"
+                    class="btn-primary"
+                >
+                    Add Booking
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelButton"
+                    class="btn-warning"
+                    style="display:none;"
+                >
+                    Cancel Edit
+                </button>
+
+            </form>
+
+            <br>
+
+            <p id="message"></p>
+
+        </div>
+
+        <div class="card">
+
+            <h2 class="card-title">
+                Booking Records
+            </h2>
+
+            <div style="overflow-x:auto;">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Passenger</th>
+                            <th>Schedule</th>
+                            <th>Route</th>
+                            <th>Seat</th>
+                            <th>Booking Status</th>
+                            <th>Payment Status</th>
+                            <th>Booking Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookingTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/bookings.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Route Management | Bus Management System</title>
+
+    <link rel="stylesheet" href="../css/theme.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>🚌 BMS Admin</h2>
+
+        <ul>
+
+            <li onclick="window.location.href='dashboard.html'">
+                Dashboard
+            </li>
+
+            <li onclick="window.location.href='buses.html'">
+                Buses
+            </li>
+
+            <li onclick="window.location.href='drivers.html'">
+                Drivers
+            </li>
+
+            <li class="active">
+                Routes
+            </li>
+
+            <li onclick="window.location.href='schedules.html'">
+                Schedules
+            </li>
+
+            <li onclick="window.location.href='passengers.html'">
+                Passengers
+            </li>
+
+            <li onclick="window.location.href='bookings.html'">
+                Bookings
+            </li>
+
+            <li onclick="window.location.href='reports.html'">
+                Reports
+            </li>
+
+            <li id="logout">
+                Logout
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main">
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>Route Management</h1>
+
+                <p>Create, edit and manage transport routes.</p>
+
+            </div>
+
+        </div>
+
+        <!-- Route Form -->
+
+        <div class="card">
+
+            <h2 class="card-title">
+
+                Route Information
+
+            </h2>
+
+            <form id="routeForm">
+
+                <input type="hidden" id="route_id">
+
+                <div class="form-group">
+
+                    <label for="route_code">
+
+                        Route Code
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="route_code"
+                        placeholder="Example: RT001"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="origin">
+
+                        Origin
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="origin"
+                        placeholder="Departure location"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="destination">
+
+                        Destination
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="destination"
+                        placeholder="Arrival location"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="distance">
+
+                        Distance (Kilometres)
+
+                    </label>
+
+                    <input
+                        type="number"
+                        id="distance"
+                        min="1"
+                        step="0.01"
+                        placeholder="Distance"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="fare">
+
+                        Fare (KES)
+
+                    </label>
+
+                    <input
+                        type="number"
+                        id="fare"
+                        min="0"
+                        step="0.01"
+                        placeholder="Ticket fare"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="status">
+
+                        Route Status
+
+                    </label>
+
+                    <select id="status" required>
+
+                        <option value="Active">
+                            Active
+                        </option>
+
+                        <option value="Inactive">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button
+                    type="submit"
+                    id="submitButton"
+                    class="btn-primary">
+
+                    Add Route
+
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelButton"
+                    class="btn-warning"
+                    style="display:none;">
+
+                    Cancel Edit
+
+                </button>
+
+            </form>
+
+            <br>
+
+            <p id="message"></p>
+
+        </div>
+
+        <!-- Route Table -->
+
+        <div class="card">
+
+            <h2 class="card-title">
+
+                Registered Routes
+
+            </h2>
+
+            <div style="overflow-x:auto;">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Route Code</th>
+
+                            <th>Origin</th>
+
+                            <th>Destination</th>
+
+                            <th>Distance (KM)</th>
+
+                            <th>Fare (KES)</th>
+
+                            <th>Status</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="routeTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/routes.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Schedule Management | Bus Management System</title>
+
+    <link rel="stylesheet" href="../css/theme.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <h2>🚌 BMS Admin</h2>
+
+        <ul>
+            <li onclick="window.location.href='dashboard.html'">
+                Dashboard
+            </li>
+
+            <li onclick="window.location.href='buses.html'">
+                Buses
+            </li>
+
+            <li onclick="window.location.href='drivers.html'">
+                Drivers
+            </li>
+
+            <li onclick="window.location.href='routes.html'">
+                Routes
+            </li>
+
+            <li class="active">
+                Schedules
+            </li>
+
+            <li onclick="window.location.href='passengers.html'">
+                Passengers
+            </li>
+
+            <li onclick="window.location.href='bookings.html'">
+                Bookings
+            </li>
+
+            <li onclick="window.location.href='reports.html'">
+                Reports
+            </li>
+
+            <li id="logout">
+                Logout
+            </li>
+        </ul>
+
+    </div>
+
+    <div class="main">
+
+        <div class="page-header">
+
+            <div>
+                <h1>Schedule Management</h1>
+
+                <p>Create, update and monitor bus departure schedules.</p>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2 class="card-title">
+                Schedule Information
+            </h2>
+
+            <form id="scheduleForm">
+
+                <input type="hidden" id="schedule_id">
+
+                <div class="form-group">
+                    <label for="bus_id">Bus</label>
+
+                    <select id="bus_id" required>
+                        <option value="">Select Bus</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="driver_id">Driver</label>
+
+                    <select id="driver_id" required>
+                        <option value="">Select Driver</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="route_id">Route</label>
+
+                    <select id="route_id" required>
+                        <option value="">Select Route</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="departure_date">Departure Date</label>
+
+                    <input
+                        type="date"
+                        id="departure_date"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="departure_time">Departure Time</label>
+
+                    <input
+                        type="time"
+                        id="departure_time"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="arrival_time">Arrival Time</label>
+
+                    <input
+                        type="time"
+                        id="arrival_time"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Schedule Status</label>
+
+                    <select id="status" required>
+                        <option value="Scheduled">
+                            Scheduled
+                        </option>
+
+                        <option value="In Progress">
+                            In Progress
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+
+                        <option value="Cancelled">
+                            Cancelled
+                        </option>
+                    </select>
+                </div>
+
+                <button
+                    type="submit"
+                    id="submitButton"
+                    class="btn-primary"
+                >
+                    Add Schedule
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelButton"
+                    class="btn-warning"
+                    style="display:none;"
+                >
+                    Cancel Edit
+                </button>
+
+            </form>
+
+            <br>
+
+            <p id="message"></p>
+
+        </div>
+
+        <div class="card">
+
+            <h2 class="card-title">
+                Scheduled Trips
+            </h2>
+
+            <div style="overflow-x:auto;">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Bus</th>
+                            <th>Driver</th>
+                            <th>Route</th>
+                            <th>Date</th>
+                            <th>Departure</th>
+                            <th>Arrival</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="scheduleTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/schedules.js"></script>
+
+</body>
+
+</html>

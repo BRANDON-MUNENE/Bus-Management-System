@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Bus Management System</title>
+
+    <link rel="stylesheet" href="../css/theme.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>🚌 BMS Admin</h2>
+
+        <ul>
+
+            <li class="active">
+                Dashboard
+            </li>
+
+            <li onclick="window.location.href='buses.html'">
+                Buses
+            </li>
+
+            <li onclick="window.location.href='drivers.html'">
+                Drivers
+            </li>
+
+            <li onclick="window.location.href='routes.html'">
+                Routes
+            </li>
+
+            <li onclick="window.location.href='schedules.html'">
+                Schedules
+            </li>
+
+            <li onclick="window.location.href='passengers.html'">
+                Passengers
+            </li>
+
+            <li onclick="window.location.href='bookings.html'">
+                Bookings
+            </li>
+
+            <li onclick="window.location.href='reports.html'">
+                Reports
+            </li>
+
+            <li id="logout">
+                Logout
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main">
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>Dashboard</h1>
+
+                <p>Welcome to the Bus Management System Administration Panel</p>
+
+            </div>
+
+            <div>
+
+                <strong id="currentDate"></strong>
+
+            </div>
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <h3>Total Buses</h3>
+
+                <p id="busCount">0</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Total Drivers</h3>
+
+                <p id="driverCount">0</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Total Routes</h3>
+
+                <p id="routeCount">0</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Total Schedules</h3>
+
+                <p id="scheduleCount">0</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Total Passengers</h3>
+
+                <p id="passengerCount">0</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Total Bookings</h3>
+
+                <p id="bookingCount">0</p>
+
+            </div>
+
+        </div>
+
+        <!-- Information -->
+
+        <div class="card">
+
+            <h2 class="card-title">
+
+                System Overview
+
+            </h2>
+
+            <p>
+
+                This dashboard provides a real-time overview of buses,
+                drivers, routes, schedules, passengers and bookings.
+                Use the navigation menu on the left to manage each
+                module of the system.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2 class="card-title">
+
+                Notifications
+
+            </h2>
+
+            <p id="dashboardMessage">
+
+                Loading dashboard...
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("currentDate").textContent =
+new Date().toLocaleDateString("en-GB",{
+
+weekday:"long",
+
+day:"numeric",
+
+month:"long",
+
+year:"numeric"
+
+});
+
+</script>
+
+<script src="../js/dashboard.js"></script>
+
+</body>
+
+</html>

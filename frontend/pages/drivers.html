@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Driver Management | Bus Management System</title>
+
+    <link rel="stylesheet" href="../css/theme.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <h2>🚌 BMS Admin</h2>
+
+        <ul>
+
+            <li onclick="window.location.href='dashboard.html'">
+                Dashboard
+            </li>
+
+            <li onclick="window.location.href='buses.html'">
+                Buses
+            </li>
+
+            <li class="active">
+                Drivers
+            </li>
+
+            <li onclick="window.location.href='routes.html'">
+                Routes
+            </li>
+
+            <li onclick="window.location.href='schedules.html'">
+                Schedules
+            </li>
+
+            <li onclick="window.location.href='passengers.html'">
+                Passengers
+            </li>
+
+            <li onclick="window.location.href='bookings.html'">
+                Bookings
+            </li>
+
+            <li onclick="window.location.href='reports.html'">
+                Reports
+            </li>
+
+            <li id="logout">
+                Logout
+            </li>
+
+        </ul>
+
+    </div>
+
+    <div class="main">
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>Driver Management</h1>
+
+                <p>Register, update and manage drivers.</p>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2 class="card-title">
+
+                Driver Information
+
+            </h2>
+
+            <form id="driverForm">
+
+                <input type="hidden" id="driver_id">
+
+                <div class="form-group">
+
+                    <label for="full_name">
+
+                        Full Name
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        placeholder="Enter driver's full name"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="phone">
+
+                        Phone Number
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="phone"
+                        placeholder="07XXXXXXXX"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="license_number">
+
+                        Licence Number
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="license_number"
+                        placeholder="Driving licence number"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="experience">
+
+                        Years of Experience
+
+                    </label>
+
+                    <input
+                        type="number"
+                        id="experience"
+                        min="0"
+                        placeholder="Years of driving experience"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="status">
+
+                        Driver Status
+
+                    </label>
+
+                    <select id="status" required>
+
+                        <option value="Available">
+                            Available
+                        </option>
+
+                        <option value="Assigned">
+                            Assigned
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button
+                    type="submit"
+                    id="submitButton"
+                    class="btn-primary">
+
+                    Add Driver
+
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelButton"
+                    class="btn-warning"
+                    style="display:none;">
+
+                    Cancel Edit
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="card">
+
+            <h2 class="card-title">
+
+                Registered Drivers
+
+            </h2>
+
+            <div style="overflow-x:auto;">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Name</th>
+
+                            <th>Phone</th>
+
+                            <th>Licence</th>
+
+                            <th>Experience</th>
+
+                            <th>Status</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="driverTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/drivers.js"></script>
+
+</body>
+
+</html>
